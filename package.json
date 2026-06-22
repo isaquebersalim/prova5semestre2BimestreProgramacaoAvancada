@@ -1,0 +1,21 @@
+{
+  "name": "prova-programacao-avancada",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API de usuários e autenticação construída com microsserviços Node.js",
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n USERS,AUTH -c blue,green \"npm run dev -w @app/user-service\" \"npm run dev -w @app/auth-service\"",
+    "start": "concurrently -n USERS,AUTH -c blue,green \"npm start -w @app/user-service\" \"npm start -w @app/auth-service\"",
+    "test": "npm test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
+

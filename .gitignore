@@ -1,0 +1,9 @@
+node_modules/
+.env
+coverage/
+*.log
+.DS_Store
+
+# Runtime data (keep the empty seed file)
+services/user-service/data/users.json.tmp
+
