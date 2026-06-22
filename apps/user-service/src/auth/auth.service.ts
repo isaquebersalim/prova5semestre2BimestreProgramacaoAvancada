@@ -4,11 +4,19 @@ import * as bcrypt from 'bcryptjs';
 import { UsersService } from '../users/users.service';
 import { LoginDto } from './dto/login.dto';
 
+export interface AuthenticatedUser {
+  id: string;
+  name: string;
+  email: string;
+}
+
 @Injectable()
 export class AuthService {
   constructor(private readonly usersService: UsersService) {}
 
-  async validateCredentials(dto: LoginDto) {
+  async validateCredentials(
+    dto: LoginDto,
+  ): Promise<AuthenticatedUser> {
     const user = await this.usersService.findByEmail(dto.email);
 
     if (!user) {
@@ -39,4 +47,3 @@ export class AuthService {
     });
   }
 }
-

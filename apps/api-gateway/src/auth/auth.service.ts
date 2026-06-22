@@ -9,10 +9,17 @@ import {
 } from '../microservices/microservices.module';
 import { LoginDto } from './dto/login.dto';
 
-interface AuthenticatedUser {
+export interface AuthenticatedUser {
   id: string;
   name: string;
   email: string;
+}
+
+export interface LoginResponse {
+  accessToken: string;
+  tokenType: string;
+  expiresIn: string;
+  user: AuthenticatedUser;
 }
 
 @Injectable()
@@ -24,7 +31,7 @@ export class AuthService {
     private readonly configService: ConfigService,
   ) {}
 
-  async login(dto: LoginDto) {
+  async login(dto: LoginDto): Promise<LoginResponse> {
     let user: AuthenticatedUser;
 
     try {
@@ -55,4 +62,3 @@ export class AuthService {
     };
   }
 }
-

@@ -22,7 +22,11 @@ export class JwtAuthGuard implements CanActivate {
     }
 
     try {
-      request['user'] = await this.jwtService.verifyAsync(token);
+      const authenticatedRequest = request as Request & {
+        user?: unknown;
+      };
+      authenticatedRequest.user =
+        await this.jwtService.verifyAsync(token);
       return true;
     } catch {
       throw new UnauthorizedException('Token inválido ou expirado.');
@@ -36,4 +40,3 @@ export class JwtAuthGuard implements CanActivate {
     return type === 'Bearer' ? token : undefined;
   }
 }
-
