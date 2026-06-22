@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { DatabaseConfig } from './database/database.config';
-import { User } from './users/models/user.model';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -14,8 +14,7 @@ import { User } from './users/models/user.model';
       imports: [ConfigModule],
       useClass: DatabaseConfig,
     }),
-    SequelizeModule.forFeature([User]),
+    UsersModule,
   ],
 })
 export class AppModule {}
-
