@@ -39,10 +39,14 @@ export class User extends Model<
   declare email: string;
 
   @AllowNull(false)
+  @Unique
+  @Column(DataType.STRING(50))
+  declare username: string;
+
+  @AllowNull(false)
   @Column(DataType.STRING)
   declare passwordHash: string;
 
   @CreatedAt
   declare createdAt: CreationOptional<Date>;
 }
-

@@ -13,6 +13,7 @@ export interface AuthenticatedUser {
   id: string;
   name: string;
   email: string;
+  username: string;
 }
 
 export interface LoginResponse {
@@ -49,6 +50,7 @@ export class AuthService {
       sub: user.id,
       name: user.name,
       email: user.email,
+      username: user.username,
     });
 
     return {

@@ -18,12 +18,11 @@ export class DatabaseConfig implements SequelizeOptionsFactory {
         'DB_DATABASE',
         'prova_programacao_avancada',
       ),
-      username: this.configService.get<string>('DB_USERNAME', 'root'),
-      password: this.configService.get<string>('DB_PASSWORD', 'root'),
+      username: this.configService.get<string>('DB_USERNAME', 'host'),
+      password: this.configService.get<string>('DB_PASSWORD', 'host'),
       autoLoadModels: true,
       synchronize: true,
       logging: false,
     };
   }
 }
-

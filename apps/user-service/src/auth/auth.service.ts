@@ -8,6 +8,7 @@ export interface AuthenticatedUser {
   id: string;
   name: string;
   email: string;
+  username: string;
 }
 
 @Injectable()
@@ -17,7 +18,7 @@ export class AuthService {
   async validateCredentials(
     dto: LoginDto,
   ): Promise<AuthenticatedUser> {
-    const user = await this.usersService.findByEmail(dto.email);
+    const user = await this.usersService.findByUsername(dto.username);
 
     if (!user) {
       throw this.invalidCredentials();
@@ -36,6 +37,7 @@ export class AuthService {
       id: user.id,
       name: user.name,
       email: user.email,
+      username: user.username,
     };
   }
 
@@ -43,7 +45,7 @@ export class AuthService {
     return new RpcException({
       statusCode: 401,
       error: 'INVALID_CREDENTIALS',
-      message: 'E-mail ou senha inválidos.',
+      message: 'Usuário ou senha inválidos.',
     });
   }
 }

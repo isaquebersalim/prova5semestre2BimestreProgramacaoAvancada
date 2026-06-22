@@ -5,7 +5,7 @@ import { AuthService } from './auth.service';
 
 describe('AuthService', () => {
   const usersService = {
-    findByEmail: jest.fn(),
+    findByUsername: jest.fn(),
   } as unknown as UsersService;
   const service = new AuthService(usersService);
 
@@ -14,35 +14,37 @@ describe('AuthService', () => {
   });
 
   it('retorna o usuário quando as credenciais são válidas', async () => {
-    const passwordHash = await bcrypt.hash('12345678', 4);
-    (usersService.findByEmail as jest.Mock).mockResolvedValue({
+    const passwordHash = await bcrypt.hash('host', 4);
+    (usersService.findByUsername as jest.Mock).mockResolvedValue({
       id: 'user-id',
-      name: 'Usuário de Teste',
-      email: 'teste@teste.com',
+      name: 'Host',
+      email: 'host@host.com',
+      username: 'host',
       passwordHash,
     });
 
     await expect(
       service.validateCredentials({
-        email: 'teste@teste.com',
-        password: '12345678',
+        username: 'host',
+        password: 'host',
       }),
     ).resolves.toEqual({
       id: 'user-id',
-      name: 'Usuário de Teste',
-      email: 'teste@teste.com',
+      name: 'Host',
+      email: 'host@host.com',
+      username: 'host',
     });
   });
 
   it('rejeita uma senha inválida', async () => {
-    const passwordHash = await bcrypt.hash('12345678', 4);
-    (usersService.findByEmail as jest.Mock).mockResolvedValue({
+    const passwordHash = await bcrypt.hash('host', 4);
+    (usersService.findByUsername as jest.Mock).mockResolvedValue({
       passwordHash,
     });
 
     await expect(
       service.validateCredentials({
-        email: 'teste@teste.com',
+        username: 'host',
         password: 'senha-errada',
       }),
     ).rejects.toBeInstanceOf(RpcException);

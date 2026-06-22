@@ -10,6 +10,7 @@ export interface PublicUser {
   id: string;
   name: string;
   email: string;
+  username: string;
   createdAt: Date;
 }
 
@@ -28,6 +29,7 @@ export class UsersService {
       const user = await this.userModel.create({
         name: dto.name.trim(),
         email,
+        username: dto.username.trim().toLowerCase(),
         passwordHash,
       });
 
@@ -36,8 +38,9 @@ export class UsersService {
       if (error instanceof UniqueConstraintError) {
         throw new RpcException({
           statusCode: 409,
-          error: 'EMAIL_ALREADY_EXISTS',
-          message: 'Já existe um usuário com este e-mail.',
+          error: 'USER_ALREADY_EXISTS',
+          message:
+            'Já existe um usuário com este e-mail ou nome de usuário.',
         });
       }
 
@@ -73,13 +76,19 @@ export class UsersService {
     });
   }
 
+  async findByUsername(username: string): Promise<User | null> {
+    return this.userModel.findOne({
+      where: { username: username.trim().toLowerCase() },
+    });
+  }
+
   private toPublicUser(user: User): PublicUser {
     return {
       id: user.id,
       name: user.name,
       email: user.email,
+      username: user.username,
       createdAt: user.createdAt,
     };
   }
 }
-

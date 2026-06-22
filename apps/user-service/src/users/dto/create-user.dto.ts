@@ -1,4 +1,10 @@
-import { IsEmail, IsString, Length, MaxLength } from 'class-validator';
+import {
+  IsEmail,
+  IsString,
+  Length,
+  Matches,
+  MaxLength,
+} from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
@@ -10,7 +16,11 @@ export class CreateUserDto {
   email: string;
 
   @IsString()
-  @Length(8, 72)
+  @Length(3, 50)
+  @Matches(/^[a-zA-Z0-9._-]+$/)
+  username: string;
+
+  @IsString()
+  @Length(4, 72)
   password: string;
 }
-

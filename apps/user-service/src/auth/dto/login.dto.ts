@@ -1,11 +1,11 @@
-import { IsEmail, IsString, Length } from 'class-validator';
+import { IsString, Length } from 'class-validator';
 
 export class LoginDto {
-  @IsEmail()
-  email: string;
+  @IsString()
+  @Length(3, 50)
+  username: string;
 
   @IsString()
-  @Length(8, 72)
+  @Length(4, 72)
   password: string;
 }
-

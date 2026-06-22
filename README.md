@@ -30,8 +30,8 @@ MySQL (porta 3306)
 O usuário abaixo é criado automaticamente quando o serviço inicia:
 
 ```text
-E-mail: teste@teste.com
-Senha: 12345678
+Usuário: host
+Senha: host
 ```
 
 O banco usa valores padrão de desenvolvimento:
@@ -40,8 +40,8 @@ O banco usa valores padrão de desenvolvimento:
 Host: 127.0.0.1
 Porta: 3306
 Banco: prova_programacao_avancada
-Usuário: root
-Senha: root
+Usuário: host
+Senha: host
 ```
 
 Esses valores estão em hardcode como padrão para facilitar a avaliação, mas
@@ -89,7 +89,7 @@ Criar usuário:
 ```bash
 curl -X POST http://localhost:3000/users \
   -H "Content-Type: application/json" \
-  -d "{\"name\":\"Maria Silva\",\"email\":\"maria@email.com\",\"password\":\"12345678\"}"
+  -d "{\"name\":\"Maria Silva\",\"email\":\"maria@email.com\",\"username\":\"maria.silva\",\"password\":\"1234\"}"
 ```
 
 Realizar login:
@@ -97,7 +97,7 @@ Realizar login:
 ```bash
 curl -X POST http://localhost:3000/auth/login \
   -H "Content-Type: application/json" \
-  -d "{\"email\":\"teste@teste.com\",\"password\":\"12345678\"}"
+  -d "{\"username\":\"host\",\"password\":\"host\"}"
 ```
 
 Copie o valor de `accessToken` e consulte os usuários:

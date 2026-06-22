@@ -16,12 +16,13 @@ export class UserSeeder implements OnApplicationBootstrap {
   ) {}
 
   async onApplicationBootstrap() {
-    const email = this.configService.get<string>(
-      'SEED_USER_EMAIL',
-      'teste@teste.com',
+    const username = this.configService.get<string>(
+      'SEED_USERNAME',
+      'host',
     );
 
-    const existingUser = await this.usersService.findByEmail(email);
+    const existingUser =
+      await this.usersService.findByUsername(username);
     if (existingUser) {
       return;
     }
@@ -29,16 +30,19 @@ export class UserSeeder implements OnApplicationBootstrap {
     await this.usersService.create({
       name: this.configService.get<string>(
         'SEED_USER_NAME',
-        'Usuário de Teste',
+        'Host',
       ),
-      email,
+      username,
+      email: this.configService.get<string>(
+        'SEED_USER_EMAIL',
+        'host@host.com',
+      ),
       password: this.configService.get<string>(
         'SEED_USER_PASSWORD',
-        '12345678',
+        'host',
       ),
     });
 
-    this.logger.log(`Usuário de teste criado: ${email}`);
+    this.logger.log(`Usuário de teste criado: ${username}`);
   }
 }
-
